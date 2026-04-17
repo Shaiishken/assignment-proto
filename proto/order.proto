@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package order;
 
-option go_package = "github.com/Shaiishken/assignment-proto/orderpb";
+option go_package = "assignment-proto/orderpb";
 
 service OrderService {
   rpc SubscribeToOrderUpdates (OrderRequest) returns (stream OrderStatusUpdate);
