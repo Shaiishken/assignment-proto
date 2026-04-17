@@ -12,6 +12,11 @@ message PaymentRequest {
   int64 amount = 2;
 }
 
+message ListPaymentsRequest {
+  int64 min_amount = 1;
+  int64 max_amount = 2;
+}
+
 message PaymentResponse {
   string status = 1;
 }
