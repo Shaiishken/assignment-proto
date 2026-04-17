@@ -169,6 +169,50 @@ func (x *PaymentResponse) GetStatus() string {
 	return ""
 }
 
+type ListPaymentsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Payments      []*PaymentResponse     `protobuf:"bytes,1,rep,name=payments,proto3" json:"payments,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPaymentsResponse) Reset() {
+	*x = ListPaymentsResponse{}
+	mi := &file_proto_payment_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPaymentsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPaymentsResponse) ProtoMessage() {}
+
+func (x *ListPaymentsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_payment_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPaymentsResponse.ProtoReflect.Descriptor instead.
+func (*ListPaymentsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_payment_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListPaymentsResponse) GetPayments() []*PaymentResponse {
+	if x != nil {
+		return x.Payments
+	}
+	return nil
+}
+
 var File_proto_payment_proto protoreflect.FileDescriptor
 
 const file_proto_payment_proto_rawDesc = "" +
@@ -183,9 +227,12 @@ const file_proto_payment_proto_rawDesc = "" +
 	"\n" +
 	"max_amount\x18\x02 \x01(\x03R\tmaxAmount\")\n" +
 	"\x0fPaymentResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status2U\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\"L\n" +
+	"\x14ListPaymentsResponse\x124\n" +
+	"\bpayments\x18\x01 \x03(\v2\x18.payment.PaymentResponseR\bpayments2\xa2\x01\n" +
 	"\x0ePaymentService\x12C\n" +
-	"\x0eProcessPayment\x12\x17.payment.PaymentRequest\x1a\x18.payment.PaymentResponseB<Z:github.com/Shaiishken/assignment-proto/paymentpb;paymentpbb\x06proto3"
+	"\x0eProcessPayment\x12\x17.payment.PaymentRequest\x1a\x18.payment.PaymentResponse\x12K\n" +
+	"\fListPayments\x12\x1c.payment.ListPaymentsRequest\x1a\x1d.payment.ListPaymentsResponseB<Z:github.com/Shaiishken/assignment-proto/paymentpb;paymentpbb\x06proto3"
 
 var (
 	file_proto_payment_proto_rawDescOnce sync.Once
@@ -199,20 +246,24 @@ func file_proto_payment_proto_rawDescGZIP() []byte {
 	return file_proto_payment_proto_rawDescData
 }
 
-var file_proto_payment_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_proto_payment_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_proto_payment_proto_goTypes = []any{
-	(*PaymentRequest)(nil),      // 0: payment.PaymentRequest
-	(*ListPaymentsRequest)(nil), // 1: payment.ListPaymentsRequest
-	(*PaymentResponse)(nil),     // 2: payment.PaymentResponse
+	(*PaymentRequest)(nil),       // 0: payment.PaymentRequest
+	(*ListPaymentsRequest)(nil),  // 1: payment.ListPaymentsRequest
+	(*PaymentResponse)(nil),      // 2: payment.PaymentResponse
+	(*ListPaymentsResponse)(nil), // 3: payment.ListPaymentsResponse
 }
 var file_proto_payment_proto_depIdxs = []int32{
-	0, // 0: payment.PaymentService.ProcessPayment:input_type -> payment.PaymentRequest
-	2, // 1: payment.PaymentService.ProcessPayment:output_type -> payment.PaymentResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	2, // 0: payment.ListPaymentsResponse.payments:type_name -> payment.PaymentResponse
+	0, // 1: payment.PaymentService.ProcessPayment:input_type -> payment.PaymentRequest
+	1, // 2: payment.PaymentService.ListPayments:input_type -> payment.ListPaymentsRequest
+	2, // 3: payment.PaymentService.ProcessPayment:output_type -> payment.PaymentResponse
+	3, // 4: payment.PaymentService.ListPayments:output_type -> payment.ListPaymentsResponse
+	3, // [3:5] is the sub-list for method output_type
+	1, // [1:3] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_proto_payment_proto_init() }
@@ -226,7 +277,7 @@ func file_proto_payment_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_payment_proto_rawDesc), len(file_proto_payment_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
